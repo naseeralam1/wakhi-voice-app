@@ -1,0 +1,944 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0e2148">
+<meta name="description" content="Wakhi Voice: read short Wakhi sentences aloud and help build speech technology for the Wakhi language.">
+<title>Wakhi Voice · X̌ikwor</title>
+<meta property="og:title" content="Wakhi Voice · X̌ikwor">
+<meta property="og:description" content="Read short Wakhi sentences aloud and help build speech technology for the Wakhi language.">
+<meta property="og:type" content="website">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Wakhi Voice">
+<link rel="icon" type="image/png" sizes="64x64" href="icon-64.png">
+<link rel="icon" type="image/png" sizes="32x32" href="icon-32.png">
+<link rel="preload" href="wakhi-serif.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;600;700&family=Noto+Serif:wght@500&family=Noto+Nastaliq+Urdu:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* Wakhi letters: a small copy of Noto Serif (SIL Open Font License) with only the characters in the sentences.
+   Kept next to this page so the sentences look right offline, with the marks (x̌, ṣ̌, γ̌) placed correctly. */
+@font-face{font-family:"Wakhi Serif";src:url("wakhi-serif.woff2") format("woff2");font-weight:100 900;font-display:swap}
+:root{
+  /* colours taken from the Wakhi Voice icon: embroidery red, deep navy, Pamir blue, warm cream */
+  --ink:#14203a; --muted:#5e6678; --line:#eadfcd; --bg:#fbf5ea; --card:#fffdf8;
+  --night:#0e2148; --navy2:#1b3a78; --glacier:#2e6fc4; --ice:#a9cdee; --accent:#d3202a; --accent-d:#a8141d; --rec:#d3202a;
+  --ok:#2e7d4f; --warn:#b26a00; --bad:#b3261e; --soft:#edf4fb;
+  --band:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2212%22 height=%229%22 viewBox=%220 0 12 9%22 shape-rendering=%22crispEdges%22%3E%3Crect width=%2212%22 height=%229%22 fill=%22%23d3202a%22/%3E%3Cg fill=%22%23fbf1e1%22%3E%3Crect x=%221%22 y=%224%22 width=%221%22 height=%221%22/%3E%3Crect x=%222%22 y=%223%22 width=%221%22 height=%221%22/%3E%3Crect x=%222%22 y=%225%22 width=%221%22 height=%221%22/%3E%3Crect x=%223%22 y=%222%22 width=%221%22 height=%221%22/%3E%3Crect x=%223%22 y=%226%22 width=%221%22 height=%221%22/%3E%3Crect x=%224%22 y=%221%22 width=%221%22 height=%221%22/%3E%3Crect x=%224%22 y=%224%22 width=%221%22 height=%221%22/%3E%3Crect x=%224%22 y=%227%22 width=%221%22 height=%221%22/%3E%3Crect x=%225%22 y=%222%22 width=%221%22 height=%221%22/%3E%3Crect x=%225%22 y=%226%22 width=%221%22 height=%221%22/%3E%3Crect x=%226%22 y=%223%22 width=%221%22 height=%221%22/%3E%3Crect x=%226%22 y=%225%22 width=%221%22 height=%221%22/%3E%3Crect x=%227%22 y=%224%22 width=%221%22 height=%221%22/%3E%3Crect x=%229%22 y=%224%22 width=%221%22 height=%221%22/%3E%3Crect x=%2210%22 y=%224%22 width=%221%22 height=%221%22/%3E%3Crect x=%2211%22 y=%224%22 width=%221%22 height=%221%22/%3E%3Crect width=%2212%22 height=%22.45%22/%3E%3Crect y=%228.55%22 width=%2212%22 height=%22.45%22/%3E%3C/g%3E%3C/svg%3E");
+  --band-lg:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2222%22 height=%2213%22 viewBox=%220 0 22 13%22 shape-rendering=%22crispEdges%22%3E%3Crect width=%2222%22 height=%2213%22 fill=%22%23d3202a%22/%3E%3Cg fill=%22%23fbf1e1%22%3E%3Crect x=%222%22 y=%226%22 width=%221%22 height=%221%22/%3E%3Crect x=%223%22 y=%225%22 width=%221%22 height=%221%22/%3E%3Crect x=%223%22 y=%227%22 width=%221%22 height=%221%22/%3E%3Crect x=%224%22 y=%224%22 width=%221%22 height=%221%22/%3E%3Crect x=%224%22 y=%228%22 width=%221%22 height=%221%22/%3E%3Crect x=%225%22 y=%223%22 width=%221%22 height=%221%22/%3E%3Crect x=%225%22 y=%226%22 width=%221%22 height=%221%22/%3E%3Crect x=%225%22 y=%229%22 width=%221%22 height=%221%22/%3E%3Crect x=%226%22 y=%222%22 width=%221%22 height=%221%22/%3E%3Crect x=%226%22 y=%225%22 width=%221%22 height=%221%22/%3E%3Crect x=%226%22 y=%227%22 width=%221%22 height=%221%22/%3E%3Crect x=%226%22 y=%2210%22 width=%221%22 height=%221%22/%3E%3Crect x=%227%22 y=%221%22 width=%221%22 height=%221%22/%3E%3Crect x=%227%22 y=%224%22 width=%221%22 height=%221%22/%3E%3Crect x=%227%22 y=%226%22 width=%221%22 height=%221%22/%3E%3Crect x=%227%22 y=%228%22 width=%221%22 height=%221%22/%3E%3Crect x=%227%22 y=%2211%22 width=%221%22 height=%221%22/%3E%3Crect x=%228%22 y=%222%22 width=%221%22 height=%221%22/%3E%3Crect x=%228%22 y=%225%22 width=%221%22 height=%221%22/%3E%3Crect x=%228%22 y=%227%22 width=%221%22 height=%221%22/%3E%3Crect x=%228%22 y=%2210%22 width=%221%22 height=%221%22/%3E%3Crect x=%229%22 y=%223%22 width=%221%22 height=%221%22/%3E%3Crect x=%229%22 y=%226%22 width=%221%22 height=%221%22/%3E%3Crect x=%229%22 y=%229%22 width=%221%22 height=%221%22/%3E%3Crect x=%2210%22 y=%224%22 width=%221%22 height=%221%22/%3E%3Crect x=%2210%22 y=%228%22 width=%221%22 height=%221%22/%3E%3Crect x=%2211%22 y=%225%22 width=%221%22 height=%221%22/%3E%3Crect x=%2211%22 y=%227%22 width=%221%22 height=%221%22/%3E%3Crect x=%2212%22 y=%226%22 width=%221%22 height=%221%22/%3E%3Crect x=%2218%22 y=%224%22 width=%221%22 height=%221%22/%3E%3Crect x=%2218%22 y=%225%22 width=%221%22 height=%221%22/%3E%3Crect x=%2218%22 y=%226%22 width=%221%22 height=%221%22/%3E%3Crect x=%2218%22 y=%227%22 width=%221%22 height=%221%22/%3E%3Crect x=%2218%22 y=%228%22 width=%221%22 height=%221%22/%3E%3Crect x=%2216%22 y=%226%22 width=%221%22 height=%221%22/%3E%3Crect x=%2217%22 y=%226%22 width=%221%22 height=%221%22/%3E%3Crect x=%2219%22 y=%226%22 width=%221%22 height=%221%22/%3E%3Crect x=%2220%22 y=%226%22 width=%221%22 height=%221%22/%3E%3Crect x=%2218%22 y=%222%22 width=%221%22 height=%221%22/%3E%3Crect x=%2218%22 y=%2210%22 width=%221%22 height=%221%22/%3E%3Crect x=%2214%22 y=%226%22 width=%221%22 height=%221%22/%3E%3Crect width=%2222%22 height=%22.45%22/%3E%3Crect y=%2212.55%22 width=%2222%22 height=%22.45%22/%3E%3C/g%3E%3C/svg%3E");
+  --r:18px; --shadow:0 1px 2px rgba(20,30,60,.06),0 8px 24px rgba(20,30,60,.08);
+  --ui:"Noto Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --wak:"Wakhi Serif","Noto Serif","Noto Sans","Charis SIL","Doulos SIL","Times New Roman",serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--ui);-webkit-text-size-adjust:100%}
+body[dir=rtl]{font-family:"Noto Nastaliq Urdu",var(--ui)}
+body[dir=rtl] .ui-ur{line-height:2.1}
+body[dir=rtl] p,body[dir=rtl] li,body[dir=rtl] label,body[dir=rtl] .status{line-height:2.15}
+body[dir=rtl] h1,body[dir=rtl] h2,body[dir=rtl] h3{line-height:1.75}
+body[dir=rtl] .wakhi-line{font-family:var(--wak)}
+body[dir=rtl] #guideText,body[dir=rtl] .brand{font-family:var(--ui)}
+body[dir=rtl] .guide,body[dir=rtl] .sentence{line-height:1.55}
+button{font:inherit;cursor:pointer}
+a{color:var(--glacier)}
+.hidden{display:none!important}
+.wrap{max-width:860px;margin:0 auto;padding:0 18px}
+
+/* top bar */
+.top{position:sticky;top:0;z-index:20;background:rgba(14,33,72,.97);color:#fff;backdrop-filter:blur(6px)}
+.top::after{content:"";position:absolute;left:0;right:0;bottom:-12px;height:12px;background:var(--band) repeat-x;background-size:auto 100%}
+.brand img{width:36px;height:36px;border-radius:10px;display:block;box-shadow:0 0 0 1px rgba(255,255,255,.25)}
+.top .wrap{display:flex;align-items:center;gap:12px;height:60px}
+.brand{display:flex;align-items:center;gap:10px;white-space:nowrap;font-family:var(--ui);font-weight:700;font-size:18px;letter-spacing:.2px;color:#fff;text-decoration:none}
+.brand small{font-family:var(--wak);font-weight:500;font-size:14px;color:#f6dcb5;margin-inline-start:2px}
+.top .sp{flex:1}
+.pill{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:6px 12px;font-size:13px;border:1px solid rgba(255,255,255,.25);background:transparent;color:#fff}
+.pill:hover{background:rgba(255,255,255,.08)}
+.count-pill{background:rgba(211,32,42,.22);border-color:rgba(255,140,140,.5);color:#ffd6d2;font-variant-numeric:tabular-nums}
+
+/* hero */
+.hero{position:relative;color:#fff;background:linear-gradient(180deg,#0e2148 0%,#1b3a78 50%,#2e6fc4 100%);overflow:hidden}
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:26px;z-index:3;background:var(--band-lg) repeat-x;background-size:auto 100%}
+.hero-grid{display:grid;grid-template-columns:1fr auto;gap:36px;align-items:center}
+.hero-icon{width:250px;height:250px;border-radius:56px;box-shadow:0 24px 50px rgba(5,15,40,.45),0 0 0 6px rgba(255,255,255,.12);transform:rotate(3deg)}
+@media (max-width:720px){.mountains{height:110px}.hero .wrap{padding-bottom:120px}.hero-grid{grid-template-columns:1fr}.hero-icon{width:88px;height:88px;border-radius:22px;transform:none;order:-1;box-shadow:0 10px 24px rgba(5,15,40,.4)}}
+.hero .wrap{position:relative;z-index:2;padding-top:52px;padding-bottom:150px}
+.hero h1{font-size:clamp(30px,6vw,48px);line-height:1.1;margin:0 0 14px;font-weight:700;letter-spacing:-.5px}
+.hero p.lead{font-size:clamp(16px,2.6vw,19px);line-height:1.55;max-width:600px;color:#dfe8f3;margin:0 0 26px}
+.hero .wakhi-line{font-family:var(--wak);font-size:18px;color:#f6dcb5;margin-bottom:12px;letter-spacing:.3px}
+.mountains{position:absolute;left:0;right:0;bottom:24px;z-index:1;width:100%;height:170px}
+.facts{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.fact{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:7px 14px;font-size:14px;color:#eef4fb}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:14px;border:1px solid var(--line);background:#fff;color:var(--ink);padding:12px 18px;font-size:16px;font-weight:600;min-height:48px;transition:transform .05s,background .15s,box-shadow .15s}
+.btn:active{transform:translateY(1px)}
+.btn:disabled{opacity:.45;cursor:default}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff;box-shadow:0 6px 16px rgba(211,32,42,.28)}
+.btn.primary:hover{background:var(--accent-d)}
+.btn.dark{background:var(--night);border-color:var(--night);color:#fff}
+.btn.ghost{background:transparent;border-color:transparent;color:var(--muted)}
+.btn.ghost:hover{background:rgba(0,0,0,.04)}
+.btn.big{font-size:18px;padding:15px 26px;border-radius:16px}
+.btn:focus-visible,.recbtn:focus-visible,.pill:focus-visible{outline:3px solid var(--ice);outline-offset:2px}
+
+/* layout pieces */
+.section{padding:28px 0 40px}
+.card{background:var(--card);border-radius:var(--r);box-shadow:var(--shadow);padding:24px;border:1px solid #f1e7d6}
+.card + .card{margin-top:16px}
+h2{font-size:24px;margin:0 0 6px}
+h3{font-size:17px;margin:0 0 6px}
+.muted{color:var(--muted)}
+.small{font-size:13.5px}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.row.end{justify-content:flex-end}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:26px;position:relative;z-index:3}
+.feature{background:var(--card);border-radius:var(--r);box-shadow:var(--shadow);padding:20px;border:1px solid #f1e7d6;border-top:4px solid var(--accent)}
+.feature .ic{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:#fbe6e3;color:var(--accent);margin-bottom:10px;font-size:20px}
+@media (max-width:720px){.grid3{grid-template-columns:1fr;margin-top:20px}}
+.why{position:relative;overflow:hidden;padding-top:30px}
+.why::before{content:"";position:absolute;left:0;right:0;top:0;height:12px;background:var(--band) repeat-x;background-size:auto 100%}
+
+/* stepper */
+.stepper{display:flex;gap:6px;margin:34px 0 18px;padding:0;list-style:none;flex-wrap:wrap}
+.stepper li{flex:1;min-width:90px;display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted)}
+.stepper li .n{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:#efe4d2;color:var(--muted);font-weight:700;font-size:12px;flex:none}
+.stepper li.on{color:var(--ink);font-weight:600}
+.stepper li.on .n{background:var(--accent);color:#fff;box-shadow:0 0 0 3px rgba(211,32,42,.18)}
+.stepper li.done .n{background:var(--night);color:#fff}
+
+/* forms */
+label.chk{display:flex;gap:12px;align-items:flex-start;padding:14px;background:#fffdf8;border:1px solid var(--line);border-radius:14px;margin-top:10px;cursor:pointer;line-height:1.5}
+label.chk input{width:22px;height:22px;margin-top:2px;accent-color:var(--accent);flex:none}
+.field{display:flex;flex-direction:column;gap:6px;margin-top:14px}
+.field label{font-weight:600;font-size:14.5px}
+.field input,.field select{font:inherit;font-size:16px;padding:12px 12px;border-radius:12px;border:1px solid #dccfb9;background:#fffdf8;color:var(--ink);min-height:48px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid #dccfb9;background:#fffdf8;border-radius:999px;padding:9px 14px;font-size:15px}
+.chip.on{background:var(--night);border-color:var(--night);color:#fff}
+.code{font-family:ui-monospace,Menlo,Consolas,monospace;background:var(--soft);border-radius:8px;padding:2px 8px;font-weight:700;letter-spacing:1px}
+.consent-text{line-height:1.65}
+.consent-text li{margin:6px 0}
+
+/* mic test */
+.meter{height:14px;background:#ece8e0;border-radius:8px;overflow:hidden}
+.meter > div{height:100%;width:0;background:linear-gradient(90deg,#57b37d,#e8c13a 75%,#d64545);transition:width .06s}
+.tips{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px}
+.tip{background:var(--soft);border-radius:14px;padding:12px;font-size:14px;line-height:1.45}
+@media (max-width:620px){.tips{grid-template-columns:1fr}}
+
+/* record screen */
+.rec-head{display:flex;align-items:center;gap:12px;justify-content:space-between;margin:18px 0 10px}
+.progress{flex:1;height:12px;border-radius:7px;background:#efe4d2;overflow:hidden;box-shadow:inset 0 1px 2px rgba(60,40,10,.12)}
+.progress > div{height:100%;background:var(--band) repeat-x;background-size:auto 100%;width:0;transition:width .3s;border-radius:7px}
+.goal{font-size:13px;color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums}
+.sentence-card{background:var(--card);border-radius:24px;box-shadow:var(--shadow);padding:clamp(28px,5vw,46px) clamp(18px,5vw,40px) clamp(22px,5vw,36px);text-align:center;position:relative;overflow:hidden;border:1px solid #f1e7d6}
+.sentence-card::before{content:"";position:absolute;left:0;right:0;top:0;height:12px;background:var(--band) repeat-x;background-size:auto 100%}
+.sentence-card .tag{position:absolute;top:18px;inset-inline-start:16px;font-size:12px;line-height:1.4;color:var(--muted)}
+.sentence{font-family:var(--wak);font-size:clamp(26px,5.6vw,40px);line-height:1.35;margin:20px 0 6px;direction:ltr;unicode-bidi:isolate;word-break:break-word}
+.guide{display:inline-block;margin-top:10px;background:var(--soft);color:var(--navy2);border-radius:12px;padding:8px 14px;font-size:clamp(15px,3vw,18px);direction:ltr;unicode-bidi:isolate}
+.guide b{font-weight:700;color:var(--accent);font-size:12px;text-transform:uppercase;letter-spacing:.6px;margin-inline-end:6px}
+.altspell{margin-top:10px;font-family:var(--wak);font-size:15px;color:var(--muted);direction:ltr;unicode-bidi:isolate}
+.toggles{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:16px}
+.toggle{font-size:13px;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:6px 12px;color:var(--muted)}
+.toggle.on{border-color:#b9d0ec;background:var(--soft);color:var(--navy2)}
+
+.controls{display:flex;align-items:center;justify-content:center;gap:clamp(14px,5vw,34px);margin:26px 0 8px}
+.recbtn{width:96px;height:96px;border-radius:50%;border:none;background:radial-gradient(circle at 50% 35%,#24478f,var(--night) 70%);color:#fff;display:grid;place-items:center;box-shadow:0 12px 26px rgba(14,33,72,.35);position:relative;transition:background .15s,transform .08s}
+.recbtn::before{content:"";position:absolute;inset:7px;border-radius:50%;border:2px dashed rgba(251,241,225,.55)}
+.recbtn:active{transform:scale(.97)}
+.recbtn .dot{width:32px;height:32px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px rgba(255,255,255,.9)}
+.recbtn.on{background:radial-gradient(circle at 50% 35%,#e8434b,var(--rec) 70%);box-shadow:0 12px 26px rgba(211,32,42,.45)}
+.recbtn.on .dot{border-radius:7px;width:28px;height:28px;background:#fff;box-shadow:none}
+.recbtn.on::after{content:"";position:absolute;inset:-10px;border-radius:50%;border:3px solid rgba(211,32,42,.45);animation:pulse 1.3s ease-out infinite}
+.recbtn.busy{background:#9aa3b5;box-shadow:none}
+.recbtn.busy::before{border-color:rgba(255,255,255,.4)}
+@keyframes pulse{0%{transform:scale(.9);opacity:1}100%{transform:scale(1.25);opacity:0}}
+.side{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:12.5px;color:var(--muted);min-width:64px}
+.round{width:56px;height:56px;border-radius:50%;border:1px solid var(--line);background:var(--card);display:grid;place-items:center;font-size:20px;color:var(--night)}
+.round:disabled{opacity:.35}
+.wave{display:block;width:100%;max-width:420px;height:46px;margin:6px auto 0}
+.timer{direction:ltr;font-variant-numeric:tabular-nums;color:var(--muted);font-size:14px;text-align:center;min-height:20px}
+.status{text-align:center;min-height:26px;margin-top:6px;font-size:15px}
+.qchips{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:8px}
+.q{border-radius:999px;padding:6px 12px;font-size:14px;font-weight:600}
+.q.ok{background:#e6f4ec;color:var(--ok)}
+.q.warn{background:#fff3e0;color:var(--warn)}
+.q.bad{background:#fde8e7;color:var(--bad)}
+.bottom-actions{display:flex;justify-content:space-between;gap:10px;margin-top:18px;flex-wrap:wrap}
+.kbd{font-size:12px;color:var(--muted);text-align:center;margin-top:16px}
+kbd{background:#fff;border:1px solid #d6d2ca;border-bottom-width:2px;border-radius:6px;padding:1px 6px;font-size:11.5px}
+@media (hover:none){.kbd{display:none}}
+@media (max-width:560px){
+  .top .wrap{gap:8px}
+  .pill{padding:5px 10px;font-size:12.5px}
+  .kbd{display:none}
+  .stepper{flex-wrap:nowrap;gap:6px;margin:16px 0 14px}
+  .stepper li{flex:0 0 auto;min-width:0}
+  .stepper li:not(.on) span:not(.n){display:none}
+  .stepper li.on{flex:1}
+  .brand small{display:none}
+  .recbtn{width:88px;height:88px}
+  .controls{margin:18px 0 4px}
+  .round{width:50px;height:50px}
+  .bottom-actions{position:sticky;bottom:0;z-index:5;margin:14px -18px 0;padding:10px 18px calc(10px + env(safe-area-inset-bottom));background:rgba(251,245,234,.95);backdrop-filter:blur(8px);border-top:1px solid var(--line)}
+  .bottom-actions{display:grid;grid-template-columns:1fr;gap:6px}
+  .bottom-actions .row{display:flex;gap:8px;justify-content:space-between;flex-wrap:nowrap}
+  .bottom-actions .row:first-child .btn{min-height:34px;padding:4px 6px;font-size:14px}
+  .bottom-actions .row:last-child .btn{flex:1;padding-inline:10px;white-space:nowrap}
+  .bottom-actions .row:last-child .btn.primary{flex:1.35}
+}
+
+/* send screen */
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:14px 0}
+.stat{background:var(--soft);border-radius:14px;padding:14px;text-align:center;border-bottom:3px solid var(--accent)}
+.stat .v{font-size:26px;font-weight:700;color:var(--night);font-variant-numeric:tabular-nums}
+.stat .l{font-size:13px;color:var(--muted)}
+ol.how{line-height:1.7;padding-inline-start:20px}
+
+/* toast + modal */
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(30px);opacity:0;background:var(--night);color:#fff;padding:12px 18px;border-radius:14px;box-shadow:var(--shadow);z-index:60;transition:all .25s;max-width:92vw;text-align:center}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.modal-bg{position:fixed;inset:0;background:rgba(15,20,35,.5);z-index:50;display:grid;place-items:center;padding:18px}
+.modal{background:#fff;border-radius:22px;max-width:520px;width:100%;padding:24px;box-shadow:0 20px 60px rgba(0,0,0,.3);max-height:88vh;overflow:auto}
+.modal h3{font-size:20px;margin-bottom:10px}
+.reasons{display:flex;flex-direction:column;gap:8px;margin:12px 0}
+.reasons button{text-align:start;border:1px solid var(--line);background:#fff;border-radius:12px;padding:12px 14px;font-size:15px}
+.reasons button:hover{background:var(--soft)}
+
+footer{color:var(--muted);font-size:13px;padding:30px 0 50px;text-align:center;line-height:1.7;margin-top:30px;position:relative}
+footer::before{content:"";position:absolute;left:50%;top:0;transform:translateX(-50%);width:min(320px,70%);height:12px;background:var(--band) repeat-x;background-size:auto 100%;border-radius:4px;opacity:.9}
+</style>
+</head>
+<body>
+<noscript><p style="padding:20px">This page needs JavaScript to record audio.</p></noscript>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#" id="homeLink" aria-label="Wakhi Voice home">
+      <img src="icon-192.png" alt="" width="36" height="36">
+      <span dir="ltr">Wakhi Voice <small>X̌ikwor</small></span>
+    </a>
+    <span class="sp"></span>
+    <span class="pill count-pill hidden" id="countPill" title="Recorded on this device">● <span id="countPillN">0</span></span>
+    <button class="pill" id="aboutBtn" data-i18n="about">About</button>
+    <button class="pill" id="langBtn" aria-label="Change language">اردو</button>
+  </div>
+</header>
+
+<!-- ============ WELCOME ============ -->
+<section id="s-welcome">
+  <div class="hero">
+    <div class="wrap hero-grid">
+      <div>
+      <div class="wakhi-line">X̌ikwor · Wakhi · وخی</div>
+      <h1 data-i18n="heroTitle">Help computers speak Wakhi</h1>
+      <p class="lead" data-i18n="heroLead">Read short Wakhi sentences aloud. Your voice helps build speech technology, such as text-to-speech, for the Wakhi language.</p>
+      <div class="row">
+        <button class="btn primary big" id="startBtn" data-i18n="start">Start recording</button>
+        <button class="btn big hidden" id="continueBtn" style="background:rgba(255,255,255,.12);color:#fff;border-color:rgba(255,255,255,.3)" data-i18n="continue">Continue where I left off</button>
+      </div>
+      <div class="facts">
+        <span class="fact" data-i18n="fact1">About 5 seconds per sentence</span>
+        <span class="fact" data-i18n="fact2">Works on your phone</span>
+        <span class="fact" data-i18n="fact3">Nothing is uploaded until you choose to send</span>
+      </div>
+      </div>
+      <img class="hero-icon" src="icon-512.png" alt="Wakhi Voice icon: a Wakhi speaker in an embroidered cap, with the Pamir mountains" width="250" height="250">
+    </div>
+    <svg class="mountains" viewBox="0 0 1440 170" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0 170 L0 120 L90 92 L170 112 L280 46 L350 80 L430 58 L540 104 L660 30 L740 70 L820 52 L930 100 L1050 38 L1130 76 L1220 60 L1330 98 L1440 64 L1440 170 Z" fill="#6f9bd6" opacity=".7"/>
+      <path d="M280 46 L302 57 L288 54 L274 65 L259 60 L245 67 Z M660 30 L686 43 L670 41 L654 51 L638 46 L622 54 Z M1050 38 L1076 50 L1060 47 L1044 57 L1028 51 L1012 58 Z" fill="#e9f2fc" opacity=".9"/>
+      <path d="M0 170 L0 136 L140 104 L230 124 L360 70 L470 110 L600 128 L720 62 L830 108 L1010 130 L1140 74 L1260 112 L1440 126 L1440 170 Z" fill="#cfe0f4"/>
+      <path d="M360 70 L402 85 L379 82 L356 91 L333 84 L311 91 Z M720 62 L762 79 L740 76 L718 86 L696 80 L674 87 Z M1140 74 L1186 88 L1162 85 L1138 95 L1114 89 L1091 95 Z" fill="#ffffff"/>
+      <path d="M0 170 L0 150 L180 140 L330 152 L520 134 L700 150 L900 138 L1080 152 L1260 140 L1440 150 L1440 170 Z" fill="#fbf5ea"/>
+    </svg>
+  </div>
+  <div class="wrap">
+    <div class="grid3">
+      <div class="feature"><div class="ic">📖</div><h3 data-i18n="f1t">1. Read</h3><p class="muted small" data-i18n="f1d">We show one short Wakhi sentence at a time, with an English-letter reading guide.</p></div>
+      <div class="feature"><div class="ic">🎙️</div><h3 data-i18n="f2t">2. Record</h3><p class="muted small" data-i18n="f2d">Tap the button, read the sentence, tap again. We check the sound quality instantly.</p></div>
+      <div class="feature"><div class="ic">📤</div><h3 data-i18n="f3t">3. Send</h3><p class="muted small" data-i18n="f3d">When you are done, send one file by WhatsApp or email. You stay in control.</p></div>
+    </div>
+    <div class="card why" style="margin-top:18px">
+      <h3 data-i18n="whyT">Why this matters</h3>
+      <p class="muted" style="line-height:1.65;margin:0" data-i18n="whyD">Wakhi is spoken in Gojal (Upper Hunza) and across the Pamir mountains, but there is very little Wakhi speech data for computers to learn from. Recordings from many different speakers, young and old, men and women, from different villages, help technology learn to speak and understand Wakhi.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FLOW (consent → profile → mic → record → send) ============ -->
+<section id="s-flow" class="hidden">
+  <div class="wrap">
+    <ol class="stepper" id="stepper">
+      <li data-step="consent"><span class="n">1</span><span data-i18n="stConsent">Agree</span></li>
+      <li data-step="profile"><span class="n">2</span><span data-i18n="stProfile">About you</span></li>
+      <li data-step="mic"><span class="n">3</span><span data-i18n="stMic">Mic check</span></li>
+      <li data-step="record"><span class="n">4</span><span data-i18n="stRecord">Record</span></li>
+      <li data-step="send"><span class="n">5</span><span data-i18n="stSend">Send</span></li>
+    </ol>
+
+    <!-- consent -->
+    <div id="v-consent" class="view hidden">
+      <div class="card">
+        <h2 data-i18n="cTitle">Before you start</h2>
+        <div class="consent-text muted">
+          <ul>
+            <li data-i18n="c1">You will read Wakhi sentences aloud. The sentences come from Mozilla Common Voice and are free for anyone to use.</li>
+            <li data-i18n="c2">Your recordings stay on this device until you decide to send them.</li>
+            <li data-i18n="c3">Recordings are used to research and build Wakhi speech technology, such as text-to-speech and speech recognition.</li>
+            <li data-i18n="c4">Your name is optional. You get a speaker code, so you can ask for your recordings to be removed at any time.</li>
+          </ul>
+          <p class="small" id="contactLine"></p>
+        </div>
+        <label class="chk"><input type="checkbox" id="agreeUse"><span data-i18n="agreeUse">I agree that my recordings may be used to research and build Wakhi speech technology.</span></label>
+        <label class="chk"><input type="checkbox" id="agreeAge"><span data-i18n="agreeAge">I am 18 or older, or my parent or guardian agrees to this.</span></label>
+        <label class="chk"><input type="checkbox" id="agreePublic"><span><span data-i18n="agreePublic">Optional: my recordings may also be shared in an open public dataset (for example, Common Voice).</span> <span class="muted small" data-i18n="optional">You can leave this unticked.</span></span></label>
+        <div class="row end" style="margin-top:18px"><button class="btn primary big" id="consentNext" disabled data-i18n="next">Next</button></div>
+      </div>
+    </div>
+
+    <!-- profile -->
+    <div id="v-profile" class="view hidden">
+      <div class="card">
+        <h2 data-i18n="pTitle">About you</h2>
+        <p class="muted" data-i18n="pLead">All questions are optional. They help us make sure many kinds of voices are included.</p>
+        <p class="small"><span data-i18n="yourCode">Your speaker code:</span> <span class="code" id="spkCode">—</span></p>
+        <div class="field"><label for="pName" data-i18n="pName">Name or nickname</label><input id="pName" autocomplete="nickname" maxlength="40"></div>
+        <div class="field"><label data-i18n="pAge">Age</label><div class="chips" id="pAge"></div></div>
+        <div class="field"><label data-i18n="pGender">Gender</label><div class="chips" id="pGender"></div></div>
+        <div class="field"><label for="pArea" data-i18n="pArea">Where did you grow up? (village or area)</label>
+          <input id="pArea" list="areas" maxlength="60" placeholder="e.g. Gulmit">
+          <datalist id="areas">
+            <option value="Passu"><option value="Gulmit"><option value="Ghulkin"><option value="Hussaini"><option value="Sost">
+            <option value="Khudabad"><option value="Misgar"><option value="Chipursan"><option value="Shimshal"><option value="Gircha">
+            <option value="Morkhun"><option value="Ishkoman"><option value="Yasin"><option value="Wakhan (Afghanistan)">
+            <option value="Tashkurgan (China)"><option value="Badakhshan (Tajikistan)">
+          </datalist>
+        </div>
+        <div class="row end" style="margin-top:20px">
+          <button class="btn ghost" id="profileBack" data-i18n="back">Back</button>
+          <button class="btn primary big" id="profileNext" data-i18n="next">Next</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- mic check -->
+    <div id="v-mic" class="view hidden">
+      <div class="card">
+        <h2 data-i18n="mTitle">Microphone check</h2>
+        <p class="muted" data-i18n="mLead">Tap the button and allow the microphone. Then say a few words. The bar should move.</p>
+        <div class="row" style="margin:14px 0">
+          <button class="btn dark" id="micTest" data-i18n="micTest">Test my microphone</button>
+          <span class="muted small" id="micMsg"></span>
+        </div>
+        <div class="meter" aria-hidden="true"><div id="micBar"></div></div>
+        <div class="tips">
+          <div class="tip" data-i18n="tip1">🤫 Find a quiet room. Turn off fans and TV.</div>
+          <div class="tip" data-i18n="tip2">📱 Hold the phone about one hand-length from your mouth.</div>
+          <div class="tip" data-i18n="tip3">🗣️ Read naturally, the way you normally speak Wakhi.</div>
+        </div>
+        <div class="row end" style="margin-top:20px">
+          <button class="btn ghost" id="micBack" data-i18n="back">Back</button>
+          <button class="btn primary big" id="micNext" disabled data-i18n="startRec">Start recording</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- record -->
+    <div id="v-record" class="view hidden">
+      <div class="rec-head">
+        <div class="progress" aria-hidden="true"><div id="goalBar"></div></div>
+        <div class="goal" id="goalText">0 / 10</div>
+      </div>
+      <div class="sentence-card">
+        <span class="tag" id="sentTag"></span>
+        <div class="sentence" id="sentence" lang="wbl">…</div>
+        <div class="guide" id="guide"><b data-i18n="say">Say</b><span id="guideText"></span></div>
+        <div class="altspell hidden" id="altspell"></div>
+        <div class="toggles">
+          <button class="toggle on" id="tgGuide" data-i18n="tgGuide">English-letter guide</button>
+          <button class="toggle" id="tgAlt" data-i18n="tgAlt">Other spelling</button>
+        </div>
+      </div>
+
+      <div class="controls">
+        <div class="side"><button class="round" id="redoBtn" disabled aria-label="Record again">↺</button><span data-i18n="redo">Redo</span></div>
+        <button class="recbtn" id="recBtn" aria-label="Record"><span class="dot"></span></button>
+        <div class="side"><button class="round" id="playBtn" disabled aria-label="Play">▶</button><span data-i18n="listen">Listen</span></div>
+      </div>
+      <canvas class="wave" id="wave" width="840" height="92" aria-hidden="true"></canvas>
+      <div class="timer" id="timer"></div>
+      <div class="status" id="status"></div>
+      <div class="qchips" id="qchips"></div>
+
+      <div class="bottom-actions">
+        <div class="row">
+          <button class="btn ghost" id="skipBtn" data-i18n="skip">Skip</button>
+          <button class="btn ghost" id="reportBtn" data-i18n="report">Report sentence</button>
+        </div>
+        <div class="row">
+          <button class="btn" id="toSend" data-i18n="finish">Finish &amp; send</button>
+          <button class="btn primary" id="nextBtn" disabled data-i18n="nextSent">Next sentence →</button>
+        </div>
+      </div>
+      <div class="kbd"><kbd>Space</kbd> <span data-i18n="kRec">record / stop</span> · <kbd>Enter</kbd> <span data-i18n="kNext">next</span> · <kbd>P</kbd> <span data-i18n="kPlay">listen</span> · <kbd>R</kbd> <span data-i18n="kRedo">redo</span></div>
+    </div>
+
+    <!-- send -->
+    <div id="v-send" class="view hidden">
+      <div class="card">
+        <h2 data-i18n="sTitle">Thank you! Send your recordings</h2>
+        <p class="muted" data-i18n="sLead">Your recordings are packed into one file. Send it to the person who shared this page with you.</p>
+        <div class="stats">
+          <div class="stat"><div class="v" id="stClips">0</div><div class="l" data-i18n="stClips">sentences</div></div>
+          <div class="stat"><div class="v" id="stMin">0</div><div class="l" data-i18n="stMin">minutes</div></div>
+          <div class="stat"><div class="v code" id="stCode" style="font-size:18px">—</div><div class="l" data-i18n="stCode">your code</div></div>
+        </div>
+        <div class="row">
+          <button class="btn primary big" id="shareBtn" data-i18n="share">Share (WhatsApp, email…)</button>
+          <button class="btn big" id="dlBtn" data-i18n="download">Download file</button>
+        </div>
+        <p class="small muted" id="sendMsg" style="min-height:20px"></p>
+        <ol class="how small muted">
+          <li data-i18n="h1">Tap “Share” and choose WhatsApp or email. On a computer, use “Download file” and attach it.</li>
+          <li data-i18n="h2">Keep your speaker code. Use it if you ever want your recordings removed.</li>
+          <li data-i18n="h3">After the file is sent, you can clear the recordings from this device.</li>
+        </ol>
+        <div class="row" style="justify-content:space-between;margin-top:8px">
+          <button class="btn" id="moreBtn" data-i18n="recordMore">Record more</button>
+          <button class="btn ghost" id="clearBtn" data-i18n="clear">Clear recordings from this device</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span data-i18n="foot1">Sentences from Mozilla Common Voice (public domain), converted to the Wakhi book alphabet.</span><br>
+    <span data-i18n="foot2">Your audio is processed only in your browser.</span> <span id="ownerLine"></span>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="modal-bg hidden" id="modalBg"><div class="modal" id="modal" role="dialog" aria-modal="true"></div></div>
+
+<script src="sentences.js"></script>
+<script>
+"use strict";
+/* =====================  SETTINGS  ===================== */
+const CONFIG = {
+  owner: 'Naseer Alam',        // shown in the footer
+  contact: 'naseeralam313@gmail.com', // add an email or WhatsApp number people can contact for removal requests
+  sessionGoal: 10,             // first goal shown on the progress bar
+  maxSeconds: 25,              // recording stops automatically after this
+  sampleRate: 24000,           // saved WAV: mono, 24 kHz, 16-bit
+  appVersion: '1.0'
+};
+
+/* =====================  TEXT (English / Urdu)  ===================== */
+const STR = {
+ en:{about:'About',heroTitle:'Help computers speak Wakhi',heroLead:'Read short Wakhi sentences aloud. Your voice helps build speech technology, such as text-to-speech, for the Wakhi language.',
+  start:'Start recording',continue:'Continue where I left off',fact1:'About 5 seconds per sentence',fact2:'Works on your phone, even offline',fact3:'Nothing is uploaded until you choose to send',
+  f1t:'1. Read',f1d:'We show one short Wakhi sentence at a time, with an English-letter reading guide.',f2t:'2. Record',f2d:'Tap the button, read the sentence, tap again. We check the sound quality instantly.',
+  f3t:'3. Send',f3d:'When you are done, send one file by WhatsApp or email. You stay in control.',whyT:'Why this matters',
+  whyD:'Wakhi is spoken in Gojal (Upper Hunza) and across the Pamir mountains, but there is very little Wakhi speech data for computers to learn from. Recordings from many different speakers, young and old, men and women, from different villages, help technology learn to speak and understand Wakhi.',
+  stConsent:'Agree',stProfile:'About you',stMic:'Mic check',stRecord:'Record',stSend:'Send',cTitle:'Before you start',
+  c1:'You will read Wakhi sentences aloud. The sentences come from Mozilla Common Voice and are free for anyone to use.',c2:'Your recordings stay on this device until you decide to send them.',
+  c3:'Recordings are used to research and build Wakhi speech technology, such as text-to-speech and speech recognition.',c4:'Your name is optional. You get a speaker code, so you can ask for your recordings to be removed at any time.',
+  agreeUse:'I agree that my recordings may be used to research and build Wakhi speech technology.',agreeAge:'I am 18 or older, or my parent or guardian agrees to this.',
+  agreePublic:'Optional: my recordings may also be shared in an open public dataset (for example, Common Voice).',optional:'You can leave this unticked.',next:'Next',back:'Back',
+  pTitle:'About you',pLead:'All questions are optional. They help us make sure many kinds of voices are included.',yourCode:'Your speaker code:',pName:'Name or nickname',pAge:'Age',pGender:'Gender',
+  pArea:'Where did you grow up? (village or area)',ages:['Under 18','18–29','30–44','45–59','60+','Prefer not to say'],genders:['Woman','Man','Other','Prefer not to say'],
+  mTitle:'Microphone check',mLead:'Tap the button and allow the microphone. Then say a few words. The bar should move.',micTest:'Test my microphone',
+  tip1:'🤫 Find a quiet room. Turn off fans and TV.',tip2:'📱 Hold the phone about one hand-length from your mouth.',tip3:'🗣️ Read naturally, the way you normally speak Wakhi.',startRec:'Start recording',
+  micAsk:'Allow the microphone when your browser asks.',micOk:'Microphone works. Say something to see the bar move.',micHeard:'Great, we can hear you!',micBlocked:'The microphone is blocked. Allow it in your browser settings, then try again.',micNone:'This browser cannot record. Please open the page in Chrome or Safari.',
+  say:'Say',tgGuide:'English-letter guide',tgAlt:'Other spelling',redo:'Redo',listen:'Listen',skip:'Skip',report:'Report sentence',finish:'Finish & send',nextSent:'Next sentence →',
+  kRec:'record / stop',kNext:'next',kPlay:'listen',kRedo:'redo',
+  stIdle:'Tap the round record button and read the sentence.',stRec:'Recording… read the sentence, then tap to stop.',stProc:'Checking the recording…',stSaved:'Saved.',stRecorded:'Already recorded. Listen, redo, or go to the next sentence.',
+  qGood:'✓ Clear recording',qQuiet:'Too quiet: move closer',qLoud:'Too loud: move back a little',qNoisy:'Background noise',qShort:'Very short: did you read it all?',qLong:'Long pauses?',qEmpty:'We did not hear anything. Try again.',
+  goal:'{n} of {g} today',foot1:'Sentences from Mozilla Common Voice (public domain), converted to the Wakhi book alphabet.',foot2:'Your audio is processed only in your browser.',sentTag:'Sentence {n}',sTitle:'Thank you! Send your recordings',sLead:'Your recordings are packed into one file. Send it to the person who shared this page with you.',
+  stClips:'sentences',stMin:'minutes',stCode:'your code',share:'Share (WhatsApp, email…)',download:'Download file',
+  h1:'Tap “Share” and choose WhatsApp or email. On a computer, use “Download file” and attach it.',h2:'Keep your speaker code. Use it if you ever want your recordings removed.',h3:'After the file is sent, you can clear the recordings from this device.',
+  recordMore:'Record more',clear:'Clear recordings from this device',nothing:'Nothing recorded yet.',packing:'Packing your recordings…',ready:'File ready: {f}',shareFail:'Sharing is not available here, so the file was downloaded instead.',
+  clearQ:'Clear all recordings from this device?',clearD:'Only do this after you have sent the file. This cannot be undone.',clearYes:'Yes, clear them',cancel:'Cancel',cleared:'Recordings cleared from this device.',offlineReady:'Saved for offline use. Next time this page opens even without internet.',
+  repQ:'What is wrong with this sentence?',rep1:'Hard to read or understand',rep2:'Spelling looks wrong',rep3:'Not Wakhi / mixed language',rep4:'Offensive or inappropriate',repThanks:'Thanks, we will check it.',
+  mile:'🎉 {n} sentences recorded. Thank you!',contact:'To remove your recordings later, contact {c} with your speaker code.',contactNone:'To remove your recordings later, contact the person who shared this page, with your speaker code.',
+  by:'Project by {o}.',aboutT:'About Wakhi Voice',
+  aboutD:'Wakhi Voice is a community tool for collecting Wakhi speech. Speakers read short sentences, the page checks each recording, and everything is saved as standard audio files (WAV, 24 kHz) with the matching text. The recordings are used to train and test Wakhi text-to-speech and speech recognition. Sentences come from Mozilla Common Voice (public domain) and are shown in the Wakhi book alphabet.',
+  aboutP:'Privacy: audio never leaves your device unless you send the file yourself. Nothing is uploaded to a server.',close:'Close'},
+ ur:{about:'تعارف',heroTitle:'کمپیوٹر کو وخی بولنا سکھائیں',heroLead:'وخی کے چھوٹے جملے بلند آواز میں پڑھیں۔ آپ کی آواز وخی زبان کے لیے اسپیچ ٹیکنالوجی، جیسے ٹیکسٹ ٹو اسپیچ، بنانے میں مدد کرتی ہے۔',
+  start:'ریکارڈنگ شروع کریں',continue:'جہاں چھوڑا تھا وہیں سے جاری رکھیں',fact1:'ہر جملہ تقریباً 5 سیکنڈ',fact2:'فون پر چلتا ہے، انٹرنیٹ کے بغیر بھی',fact3:'جب تک آپ خود نہ بھیجیں، کچھ اپ لوڈ نہیں ہوتا',
+  f1t:'1۔ پڑھیں',f1d:'ہر بار ایک چھوٹا وخی جملہ دکھایا جاتا ہے، ساتھ انگریزی حروف میں تلفظ کی رہنمائی۔',f2t:'2۔ ریکارڈ کریں',f2d:'بٹن دبائیں، جملہ پڑھیں، پھر دوبارہ دبائیں۔ آواز کا معیار فوراً چیک ہوتا ہے۔',
+  f3t:'3۔ بھیجیں',f3d:'آخر میں ایک فائل واٹس ایپ یا ای میل سے بھیجیں۔ فیصلہ آپ کے ہاتھ میں ہے۔',whyT:'یہ کیوں اہم ہے',
+  whyD:'وخی گوجال (بالائی ہنزہ) اور پامیر کے پہاڑوں میں بولی جاتی ہے، لیکن کمپیوٹر کے سیکھنے کے لیے وخی آواز کا ڈیٹا بہت کم ہے۔ مختلف گاؤں کے بہت سے لوگوں، جوان اور بزرگ، مرد اور خواتین، کی ریکارڈنگ سے ٹیکنالوجی وخی بولنا اور سمجھنا سیکھتی ہے۔',
+  stConsent:'رضامندی',stProfile:'آپ کے بارے میں',stMic:'مائیک چیک',stRecord:'ریکارڈ',stSend:'بھیجیں',cTitle:'شروع کرنے سے پہلے',
+  c1:'آپ وخی جملے بلند آواز میں پڑھیں گے۔ یہ جملے موزیلا کامن وائس سے لیے گئے ہیں اور سب کے لیے مفت ہیں۔',c2:'آپ کی ریکارڈنگ اسی ڈیوائس پر رہتی ہے، جب تک آپ خود نہ بھیجیں۔',
+  c3:'ریکارڈنگ وخی اسپیچ ٹیکنالوجی، جیسے ٹیکسٹ ٹو اسپیچ اور اسپیچ ریکگنیشن، پر تحقیق اور تیاری کے لیے استعمال ہوگی۔',c4:'نام دینا ضروری نہیں۔ آپ کو ایک اسپیکر کوڈ ملے گا، جس سے آپ کسی بھی وقت اپنی ریکارڈنگ ہٹانے کی درخواست کر سکتے ہیں۔',
+  agreeUse:'میں رضامند ہوں کہ میری ریکارڈنگ وخی اسپیچ ٹیکنالوجی پر تحقیق اور تیاری کے لیے استعمال ہو۔',agreeAge:'میری عمر 18 سال یا زیادہ ہے، یا میرے والدین یا سرپرست اس سے متفق ہیں۔',
+  agreePublic:'اختیاری: میری ریکارڈنگ کسی کھلے عوامی ڈیٹاسیٹ (مثلاً کامن وائس) میں بھی شیئر کی جا سکتی ہے۔',optional:'اسے خالی چھوڑ سکتے ہیں۔',next:'آگے',back:'پیچھے',
+  pTitle:'آپ کے بارے میں',pLead:'تمام سوالات اختیاری ہیں۔ ان سے یہ یقینی بنتا ہے کہ ہر طرح کی آوازیں شامل ہوں۔',yourCode:'آپ کا اسپیکر کوڈ:',pName:'نام یا عرفیت',pAge:'عمر',pGender:'جنس',
+  pArea:'آپ کہاں پلے بڑھے؟ (گاؤں یا علاقہ)',ages:['18 سے کم','18–29','30–44','45–59','60+','بتانا نہیں چاہتے'],genders:['خاتون','مرد','دیگر','بتانا نہیں چاہتے'],
+  mTitle:'مائیکروفون چیک',mLead:'بٹن دبائیں اور مائیکروفون کی اجازت دیں۔ پھر کچھ الفاظ بولیں۔ پٹی حرکت کرنی چاہیے۔',micTest:'مائیکروفون چیک کریں',
+  tip1:'🤫 خاموش کمرہ چنیں۔ پنکھا اور ٹی وی بند کریں۔',tip2:'📱 فون کو منہ سے تقریباً ایک ہاتھ کے فاصلے پر رکھیں۔',tip3:'🗣️ قدرتی انداز میں پڑھیں، جیسے آپ عام طور پر وخی بولتے ہیں۔',startRec:'ریکارڈنگ شروع کریں',
+  micAsk:'براؤزر پوچھے تو مائیکروفون کی اجازت دیں۔',micOk:'مائیکروفون کام کر رہا ہے۔ کچھ بولیں اور پٹی دیکھیں۔',micHeard:'بہت خوب، آواز آ رہی ہے!',micBlocked:'مائیکروفون بند ہے۔ براؤزر کی سیٹنگ میں اجازت دیں اور دوبارہ کوشش کریں۔',micNone:'یہ براؤزر ریکارڈ نہیں کر سکتا۔ براہ کرم کروم یا سفاری میں کھولیں۔',
+  say:'تلفظ',tgGuide:'انگریزی حروف میں رہنمائی',tgAlt:'دوسرا املا',redo:'دوبارہ',listen:'سنیں',skip:'چھوڑیں',report:'جملے کی شکایت',finish:'مکمل کریں اور بھیجیں',nextSent:'اگلا جملہ ←',
+  kRec:'ریکارڈ / رکیں',kNext:'اگلا',kPlay:'سنیں',kRedo:'دوبارہ',
+  stIdle:'گول ریکارڈ بٹن دبائیں اور جملہ پڑھیں۔',stRec:'ریکارڈنگ جاری ہے… جملہ پڑھیں، پھر روکنے کے لیے دبائیں۔',stProc:'ریکارڈنگ چیک ہو رہی ہے…',stSaved:'محفوظ ہو گیا۔',stRecorded:'یہ ریکارڈ ہو چکا ہے۔ سنیں، دوبارہ کریں، یا اگلے جملے پر جائیں۔',
+  qGood:'✓ صاف ریکارڈنگ',qQuiet:'آواز بہت دھیمی: قریب آئیں',qLoud:'آواز بہت تیز: تھوڑا پیچھے ہٹیں',qNoisy:'پس منظر میں شور',qShort:'بہت مختصر: کیا پورا جملہ پڑھا؟',qLong:'لمبے وقفے؟',qEmpty:'کچھ سنائی نہیں دیا۔ دوبارہ کوشش کریں۔',
+  goal:'آج {g} میں سے {n}',foot1:'جملے موزیلا کامن وائس (پبلک ڈومین) سے لیے گئے ہیں اور وخی کتابی حروف میں لکھے گئے ہیں۔',foot2:'آپ کی آواز صرف آپ کے براؤزر میں پروسیس ہوتی ہے۔',sentTag:'جملہ {n}',sTitle:'شکریہ! اپنی ریکارڈنگ بھیجیں',sLead:'آپ کی ریکارڈنگ ایک فائل میں جمع ہیں۔ یہ فائل اس شخص کو بھیجیں جس نے آپ کو یہ صفحہ دیا۔',
+  stClips:'جملے',stMin:'منٹ',stCode:'آپ کا کوڈ',share:'شیئر کریں (واٹس ایپ، ای میل…)',download:'فائل ڈاؤن لوڈ کریں',
+  h1:'“شیئر” دبائیں اور واٹس ایپ یا ای میل چنیں۔ کمپیوٹر پر “فائل ڈاؤن لوڈ کریں” استعمال کریں اور فائل منسلک کریں۔',h2:'اپنا اسپیکر کوڈ سنبھال کر رکھیں۔ ریکارڈنگ ہٹوانی ہو تو یہی کوڈ بتائیں۔',h3:'فائل بھیجنے کے بعد آپ اس ڈیوائس سے ریکارڈنگ صاف کر سکتے ہیں۔',
+  recordMore:'مزید ریکارڈ کریں',clear:'اس ڈیوائس سے ریکارڈنگ صاف کریں',nothing:'ابھی کچھ ریکارڈ نہیں ہوا۔',packing:'ریکارڈنگ پیک ہو رہی ہے…',ready:'فائل تیار: {f}',shareFail:'یہاں شیئر کی سہولت نہیں، اس لیے فائل ڈاؤن لوڈ کر دی گئی۔',
+  clearQ:'اس ڈیوائس سے تمام ریکارڈنگ صاف کریں؟',clearD:'یہ صرف فائل بھیجنے کے بعد کریں۔ یہ واپس نہیں ہو سکتا۔',clearYes:'جی ہاں، صاف کریں',cancel:'منسوخ',cleared:'ریکارڈنگ اس ڈیوائس سے صاف ہو گئی۔',offlineReady:'آف لائن استعمال کے لیے محفوظ ہو گیا۔ اگلی بار یہ صفحہ انٹرنیٹ کے بغیر بھی کھلے گا۔',
+  repQ:'اس جملے میں کیا مسئلہ ہے؟',rep1:'پڑھنا یا سمجھنا مشکل ہے',rep2:'املا غلط لگتا ہے',rep3:'وخی نہیں / زبانیں ملی ہوئی',rep4:'نامناسب جملہ',repThanks:'شکریہ، ہم اسے چیک کریں گے۔',
+  mile:'🎉 {n} جملے ریکارڈ ہو گئے۔ شکریہ!',contact:'بعد میں ریکارڈنگ ہٹوانے کے لیے اپنے اسپیکر کوڈ کے ساتھ {c} سے رابطہ کریں۔',contactNone:'بعد میں ریکارڈنگ ہٹوانے کے لیے اپنے اسپیکر کوڈ کے ساتھ اس شخص سے رابطہ کریں جس نے یہ صفحہ دیا۔',
+  by:'پروجیکٹ: {o}۔',aboutT:'وخی وائس کا تعارف',
+  aboutD:'وخی وائس وخی آواز جمع کرنے کا ایک کمیونٹی ٹول ہے۔ بولنے والے چھوٹے جملے پڑھتے ہیں، صفحہ ہر ریکارڈنگ چیک کرتا ہے، اور سب کچھ معیاری آڈیو فائلوں (WAV، 24 kHz) میں متن کے ساتھ محفوظ ہوتا ہے۔ یہ ریکارڈنگ وخی ٹیکسٹ ٹو اسپیچ اور اسپیچ ریکگنیشن کی تربیت اور جانچ کے لیے استعمال ہوتی ہے۔ جملے موزیلا کامن وائس (پبلک ڈومین) سے ہیں اور وخی کتابی حروف میں دکھائے جاتے ہیں۔',
+  aboutP:'رازداری: آپ کی آواز آپ کی ڈیوائس سے باہر نہیں جاتی جب تک آپ خود فائل نہ بھیجیں۔ کسی سرور پر کچھ اپ لوڈ نہیں ہوتا۔',close:'بند کریں'}
+};
+let LANG = 'en';
+const t = (k, v = {}) => { let s = (STR[LANG][k] ?? STR.en[k] ?? k); for (const [a, b] of Object.entries(v)) s = s.replace('{' + a + '}', b); return s; };
+
+/* =====================  HELPERS  ===================== */
+const $ = id => document.getElementById(id);
+const SENT = (window.WAKHI_SENTENCES || []).map(([id, book, cv]) => ({ id, book, cv }));
+const SR = CONFIG.sampleRate;
+let toastTimer = null;
+function toast(msg, ms = 2600) { const el = $('toast'); el.textContent = msg; el.classList.add('show'); clearTimeout(toastTimer); toastTimer = setTimeout(() => el.classList.remove('show'), ms); }
+function modal(html, onReady) { $('modal').innerHTML = html; $('modalBg').classList.remove('hidden'); onReady && onReady($('modal')); }
+function closeModal() { $('modalBg').classList.add('hidden'); $('modal').innerHTML = ''; }
+$('modalBg').addEventListener('click', e => { if (e.target === $('modalBg')) closeModal(); });
+function esc(s) { return String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
+function newCode() { const a = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789'; let s = ''; const r = crypto.getRandomValues(new Uint8Array(6)); for (const x of r) s += a[x % a.length]; return 'WV-' + s; }
+function hash(s) { let h = 2166136261; for (const c of s) { h ^= c.charCodeAt(0); h = Math.imul(h, 16777619); } return h >>> 0; }
+
+/* English-letter reading guide for the book alphabet */
+function guideText(str) {
+  const s = str.normalize('NFD'); let out = '';
+  for (let i = 0; i < s.length; i++) {
+    const ch = s[i]; let marks = '';
+    while (i + 1 < s.length && /[\u0300-\u036f]/.test(s[i + 1])) marks += s[++i];
+    const lo = ch.toLowerCase(), up = ch !== lo, caron = marks.includes('\u030c');
+    let r;
+    switch (lo) {
+      case 'c': r = caron ? 'ch' : 'ts'; break;
+      case 's': r = caron ? 'sh' : 's'; break;
+      case 'z': r = caron ? 'zh' : 'z'; break;
+      case 'x': r = 'kh'; break;
+      case 'γ': r = 'gh'; break;
+      case 'ʒ': r = 'dz'; break;
+      case 'ϑ': case 'θ': r = 'th'; break;
+      case 'δ': r = 'dh'; break;
+      case 'ə': r = 'a'; break;
+      case 'ы': r = 'i'; break;
+      default: r = lo;
+    }
+    out += up ? r.charAt(0).toUpperCase() + r.slice(1) : r;
+  }
+  return out;
+}
+
+/* =====================  STORAGE (IndexedDB)  ===================== */
+const dbp = new Promise((res, rej) => {
+  const r = indexedDB.open('wakhi-voice', 1);
+  r.onupgradeneeded = () => { r.result.createObjectStore('clips'); r.result.createObjectStore('state'); };
+  r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error);
+});
+async function dbOp(store, mode, fn) {
+  const db = await dbp;
+  return new Promise((res, rej) => { const tx = db.transaction(store, mode); const req = fn(tx.objectStore(store)); tx.oncomplete = () => res(req && req.result); tx.onerror = () => rej(tx.error); });
+}
+const getS = k => dbOp('state', 'readonly', s => s.get(k));
+const putS = (k, v) => dbOp('state', 'readwrite', s => s.put(v, k));
+const clipKey = sid => S.profile.code + '::' + sid;
+const getClip = sid => dbOp('clips', 'readonly', s => s.get(clipKey(sid)));
+const putClip = (sid, v) => dbOp('clips', 'readwrite', s => s.put(v, clipKey(sid)));
+const allClips = () => dbOp('clips', 'readonly', s => s.getAll());
+const clearClips = () => dbOp('clips', 'readwrite', s => s.clear());
+
+/* app state */
+const S = { consent: null, profile: { code: '', name: '', age: '', gender: '', area: '' }, pos: 0, sessionCount: 0, reports: {}, showGuide: true, showAlt: false, total: 0, totalSec: 0 };
+async function saveState() { await putS('app', { consent: S.consent, profile: S.profile, pos: S.pos, reports: S.reports, showGuide: S.showGuide, showAlt: S.showAlt, lang: LANG }); }
+
+/* =====================  LANGUAGE  ===================== */
+function applyLang() {
+  document.documentElement.lang = LANG === 'ur' ? 'ur' : 'en';
+  document.body.dir = LANG === 'ur' ? 'rtl' : 'ltr';
+  document.querySelectorAll('[data-i18n]').forEach(el => { el.textContent = t(el.dataset.i18n); if (LANG === 'ur') el.classList.add('ui-ur'); else el.classList.remove('ui-ur'); });
+  $('langBtn').textContent = LANG === 'ur' ? 'English' : 'اردو';
+  buildChips(); setContact(); updateGoal();
+  if (current === 'record') renderSentence(false);
+}
+$('langBtn').onclick = async () => { LANG = LANG === 'en' ? 'ur' : 'en'; applyLang(); await saveState(); if (current === 'record' && !recording && !busy) renderSentence(true); if (current === 'send') renderSend(); };
+function setContact() {
+  $('contactLine').textContent = CONFIG.contact ? t('contact', { c: CONFIG.contact }) : t('contactNone');
+  $('ownerLine').textContent = CONFIG.owner ? t('by', { o: CONFIG.owner }) : '';
+}
+
+/* =====================  NAVIGATION  ===================== */
+const STEPS = ['consent', 'profile', 'mic', 'record', 'send'];
+let current = 'welcome';
+function show(step) {
+  current = step;
+  $('s-welcome').classList.toggle('hidden', step !== 'welcome');
+  $('s-flow').classList.toggle('hidden', step === 'welcome');
+  document.querySelectorAll('.view').forEach(v => v.classList.add('hidden'));
+  if (step !== 'welcome') $('v-' + step).classList.remove('hidden');
+  const k = STEPS.indexOf(step);
+  document.querySelectorAll('#stepper li').forEach((li, i) => { li.classList.toggle('on', i === k); li.classList.toggle('done', i < k); });
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  if (step === 'profile') $('spkCode').textContent = S.profile.code || '—';
+  if (step === 'record') renderSentence(true);
+  if (step === 'send') renderSend();
+}
+$('homeLink').onclick = e => { e.preventDefault(); if (!recording) show('welcome'); };
+$('startBtn').onclick = () => show(S.consent ? (S.profile.code ? 'mic' : 'profile') : 'consent');
+$('continueBtn').onclick = () => show(micReady ? 'record' : 'mic');
+$('aboutBtn').onclick = () => modal(`<h3>${esc(t('aboutT'))}</h3><p style="line-height:1.65">${esc(t('aboutD'))}</p><p class="muted" style="line-height:1.6">${esc(t('aboutP'))}</p><div class="row end"><button class="btn dark" id="mClose">${esc(t('close'))}</button></div>`, m => m.querySelector('#mClose').onclick = closeModal);
+
+/* consent */
+function updConsent() { $('consentNext').disabled = !($('agreeUse').checked && $('agreeAge').checked); }
+['agreeUse', 'agreeAge', 'agreePublic'].forEach(id => $(id).onchange = updConsent);
+$('consentNext').onclick = async () => {
+  S.consent = { use: true, age: true, public: $('agreePublic').checked, at: new Date().toISOString(), version: CONFIG.appVersion, lang: LANG };
+  if (!S.profile.code) S.profile.code = newCode();
+  await saveState(); show('profile');
+};
+
+/* profile */
+function buildChips() {
+  const mk = (box, list, key) => {
+    box.innerHTML = '';
+    list.forEach((label, i) => {
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'chip' + (S.profile[key] === STR.en[key === 'age' ? 'ages' : 'genders'][i] ? ' on' : '');
+      b.textContent = label;
+      b.onclick = () => { S.profile[key] = STR.en[key === 'age' ? 'ages' : 'genders'][i]; buildChips(); };
+      box.appendChild(b);
+    });
+  };
+  mk($('pAge'), t('ages'), 'age'); mk($('pGender'), t('genders'), 'gender');
+}
+$('profileBack').onclick = () => show('consent');
+$('profileNext').onclick = async () => { S.profile.name = $('pName').value.trim(); S.profile.area = $('pArea').value.trim(); await saveState(); show('mic'); };
+
+/* =====================  MICROPHONE  ===================== */
+let stream = null, ctx = null, analyser = null, micReady = false, micRAF = null;
+async function ensureMic() {
+  if (stream && stream.active) { if (ctx.state === 'suspended') await ctx.resume(); return; }
+  if (!navigator.mediaDevices || !window.MediaRecorder) throw new Error('nosupport');
+  stream = await navigator.mediaDevices.getUserMedia({ audio: { channelCount: 1, echoCancellation: false, noiseSuppression: false, autoGainControl: false } });
+  ctx = ctx || new (window.AudioContext || window.webkitAudioContext)();
+  if (ctx.state === 'suspended') await ctx.resume();
+  analyser = ctx.createAnalyser(); analyser.fftSize = 2048;
+  ctx.createMediaStreamSource(stream).connect(analyser);
+  micReady = true;
+}
+function level() { const b = new Float32Array(analyser.fftSize); analyser.getFloatTimeDomainData(b); let p = 0; for (const v of b) p = Math.max(p, Math.abs(v)); return { p, b }; }
+$('micTest').onclick = async () => {
+  $('micMsg').textContent = t('micAsk');
+  try { await ensureMic(); } catch (e) { $('micMsg').textContent = e.message === 'nosupport' ? t('micNone') : t('micBlocked'); return; }
+  $('micMsg').textContent = t('micOk'); $('micNext').disabled = false;
+  cancelAnimationFrame(micRAF);
+  let heard = false;
+  const loop = () => { const { p } = level(); $('micBar').style.width = Math.min(100, p * 140) + '%'; if (!heard && p > 0.08) { heard = true; $('micMsg').textContent = t('micHeard'); } if (current === 'mic') micRAF = requestAnimationFrame(loop); };
+  loop();
+};
+$('micBack').onclick = () => show('profile');
+$('micNext').onclick = () => show('record');
+
+/* =====================  RECORDING  ===================== */
+let recorder = null, chunks = [], recording = false, busy = false, recStart = 0, waveRAF = null, autoStop = null;
+const cur = () => SENT[(hash(S.profile.code || 'x') + S.pos) % SENT.length];
+
+async function renderSentence(resetStatus) {
+  const s = cur(); if (!s) return;
+  $('sentence').textContent = s.book;
+  $('guideText').textContent = guideText(s.book);
+  $('guide').classList.toggle('hidden', !S.showGuide); $('tgGuide').classList.toggle('on', S.showGuide);
+  $('altspell').textContent = s.cv; $('altspell').classList.toggle('hidden', !S.showAlt); $('tgAlt').classList.toggle('on', S.showAlt);
+  $('sentTag').textContent = t('sentTag', { n: S.pos + 1 });
+  const c = await getClip(s.id);
+  $('playBtn').disabled = !c; $('redoBtn').disabled = !c; $('nextBtn').disabled = !c;
+  if (resetStatus) { $('qchips').innerHTML = ''; $('timer').textContent = ''; setStatus(c ? t('stRecorded') : t('stIdle')); if (c) showQuality(c.flags); }
+  if (c) drawClip(c.wav); else drawIdle(); updateGoal();
+}
+function setStatus(m, cls = '') { $('status').textContent = m; $('status').className = 'status ' + cls; }
+$('tgGuide').onclick = async () => { S.showGuide = !S.showGuide; await saveState(); renderSentence(false); };
+$('tgAlt').onclick = async () => { S.showAlt = !S.showAlt; await saveState(); renderSentence(false); };
+
+const WBARS = 60; let hist = [], lastPush = 0;
+function bars(levels, color) {
+  const cv = $('wave'), g = cv.getContext('2d'); g.clearRect(0, 0, cv.width, cv.height);
+  const w = cv.width / WBARS, mid = cv.height / 2; g.fillStyle = color;
+  for (let i = 0; i < WBARS; i++) {
+    const v = levels[i] || 0, h = Math.max(8, Math.min(cv.height - 4, v * cv.height)), bw = w * .55, x = i * w + (w - bw) / 2;
+    g.beginPath(); if (g.roundRect) g.roundRect(x, mid - h / 2, bw, h, bw / 2); else g.rect(x, mid - h / 2, bw, h); g.fill();
+  }
+}
+function drawIdle() { bars([], '#e3d6c1'); }
+function envelope(get, n) {
+  const seg = Math.max(1, Math.floor(n / WBARS)), out = [];
+  for (let i = 0; i < WBARS; i++) { let s = 0, c = 0; for (let j = i * seg; j < Math.min(n, (i + 1) * seg); j += 4) { const v = get(j); s += v * v; c++; } out.push(c ? Math.sqrt(s / c) : 0); }
+  const m = Math.max(...out, 1e-4); return out.map(v => Math.sqrt(v / m) * 0.95);
+}
+function drawClip(src) {
+  if (src instanceof ArrayBuffer) { const d = new Int16Array(src, 44); bars(envelope(i => d[i] / 32768, d.length), '#1b3a78'); }
+  else bars(envelope(i => src[i], src.length), '#1b3a78');
+}
+function drawWave(now) {
+  const b = new Float32Array(analyser.fftSize); analyser.getFloatTimeDomainData(b);
+  let s = 0; for (const v of b) s += v * v; const rms = Math.sqrt(s / b.length);
+  if (!lastPush || now - lastPush > 60) { hist.push(Math.min(1, Math.sqrt(rms) * 2.4)); lastPush = now || 1; if (hist.length > WBARS) hist.shift(); }
+  bars(Array(WBARS - hist.length).fill(0).concat(hist), '#d3202a');
+  $('timer').textContent = ((performance.now() - recStart) / 1000).toFixed(1) + ' s';
+  waveRAF = requestAnimationFrame(drawWave);
+}
+
+async function toggleRec() {
+  if (busy) return;
+  if (!recording) {
+    try { await ensureMic(); } catch (e) { setStatus(e.message === 'nosupport' ? t('micNone') : t('micBlocked'), 'bad'); return; }
+    chunks = [];
+    recorder = new MediaRecorder(stream);
+    recorder.ondataavailable = e => { if (e.data && e.data.size) chunks.push(e.data); };
+    recorder.onstop = processTake;
+    recorder.start();
+    recording = true; recStart = performance.now();
+    $('recBtn').classList.add('on'); $('recBtn').setAttribute('aria-label', 'Stop');
+    $('qchips').innerHTML = ''; setStatus(t('stRec')); hist = []; lastPush = 0;
+    ['playBtn', 'redoBtn', 'nextBtn', 'skipBtn', 'reportBtn', 'toSend'].forEach(id => $(id).disabled = true);
+    drawWave(performance.now());
+    autoStop = setTimeout(() => recording && toggleRec(), CONFIG.maxSeconds * 1000);
+  } else {
+    clearTimeout(autoStop);
+    recording = false; busy = true; cancelAnimationFrame(waveRAF);
+    $('recBtn').classList.remove('on'); $('recBtn').classList.add('busy'); $('recBtn').setAttribute('aria-label', 'Record');
+    setStatus(t('stProc'));
+    recorder.stop();
+  }
+}
+$('recBtn').onclick = toggleRec;
+$('redoBtn').onclick = () => { if (!recording) toggleRec(); };
+
+async function processTake() {
+  const s = cur();
+  try {
+    const blob = new Blob(chunks, { type: recorder.mimeType || 'audio/webm' });
+    const decoded = await ctx.decodeAudioData(await blob.arrayBuffer());
+    const len = Math.max(1, Math.ceil(decoded.duration * SR));
+    const off = new OfflineAudioContext(1, len, SR);
+    const src = off.createBufferSource(); src.buffer = decoded; src.connect(off.destination); src.start();
+    let x = (await off.startRendering()).getChannelData(0);
+    const a = analyse(x);
+    x = trim(x, a);
+    const dur = x.length / SR;
+    const flags = quality(a, dur, s.book);
+    if (flags.includes('empty')) { setStatus(t('qEmpty'), 'bad'); showQuality(flags); drawIdle(); return; }
+    const wav = encodeWav(x);
+    const had = await getClip(s.id);
+    await putClip(s.id, { sid: s.id, speaker: S.profile.code, book: s.book, cv: s.cv, wav, duration: dur, flags, savedAt: new Date().toISOString() });
+    if (!had) { S.total++; S.totalSec += dur; S.sessionCount++; milestone(); } else { S.totalSec += dur - had.duration; }
+    updateCount();
+    setStatus(t('stSaved') + ' ' + dur.toFixed(1) + ' s', 'ok'); showQuality(flags); drawClip(x);
+    $('playBtn').disabled = false; $('redoBtn').disabled = false; $('nextBtn').disabled = false;
+    updateGoal();
+  } catch (err) {
+    console.error(err); setStatus('Error: ' + err.message, 'bad');
+  } finally {
+    busy = false; $('recBtn').classList.remove('busy');
+    ['skipBtn', 'reportBtn', 'toSend'].forEach(id => $(id).disabled = false);
+  }
+}
+function analyse(x) {
+  const win = Math.round(SR * 0.02), e = []; let peak = 0;
+  for (let i = 0; i < x.length; i += win) {
+    let s = 0; const end = Math.min(x.length, i + win);
+    for (let j = i; j < end; j++) { s += x[j] * x[j]; const v = Math.abs(x[j]); if (v > peak) peak = v; }
+    e.push(Math.sqrt(s / Math.max(1, end - i)));
+  }
+  const sorted = [...e].sort((p, q) => p - q), pct = q => sorted[Math.min(sorted.length - 1, Math.floor(q * sorted.length))] || 0;
+  const loud = pct(0.9), floor = pct(0.1);
+  return { e, win, peak, loud, floor, snr: 20 * Math.log10((loud + 1e-6) / (floor + 1e-6)) };
+}
+function trim(x, a) {
+  const th = Math.max(0.004, a.loud * 0.08);
+  const first = a.e.findIndex(v => v > th); if (first < 0) return new Float32Array(0);
+  let last = a.e.length - 1; while (last > 0 && a.e[last] <= th) last--;
+  const pad = Math.round(SR * 0.2);
+  return x.slice(Math.max(0, first * a.win - pad), Math.min(x.length, (last + 1) * a.win + pad));
+}
+function quality(a, dur, text) {
+  if (dur < 0.6 || a.loud < 0.004) return ['empty'];
+  const f = [];
+  if (a.peak > 0.985) f.push('loud');
+  else if (a.peak < 0.06) f.push('quiet');
+  if (a.snr < 15) f.push('noisy');
+  const letters = (text.normalize('NFD').match(/[^\W\d_]/gu) || []).length;
+  const rate = letters / Math.max(0.1, dur - 0.4);
+  if (rate > 16) f.push('short');
+  if (rate < 2.5) f.push('long');
+  return f.length ? f : ['good'];
+}
+function showQuality(flags) {
+  const map = { good: ['ok', 'qGood'], quiet: ['warn', 'qQuiet'], loud: ['bad', 'qLoud'], noisy: ['warn', 'qNoisy'], short: ['warn', 'qShort'], long: ['warn', 'qLong'], empty: ['bad', 'qEmpty'] };
+  $('qchips').innerHTML = (flags || []).map(f => map[f] ? `<span class="q ${map[f][0]}">${esc(t(map[f][1]))}</span>` : '').join('');
+}
+function encodeWav(f32) {
+  const n = f32.length, buf = new ArrayBuffer(44 + n * 2), v = new DataView(buf);
+  const w = (o, s) => { for (let i = 0; i < s.length; i++) v.setUint8(o + i, s.charCodeAt(i)); };
+  w(0, 'RIFF'); v.setUint32(4, 36 + n * 2, true); w(8, 'WAVE'); w(12, 'fmt ');
+  v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true);
+  v.setUint32(24, SR, true); v.setUint32(28, SR * 2, true); v.setUint16(32, 2, true); v.setUint16(34, 16, true);
+  w(36, 'data'); v.setUint32(40, n * 2, true);
+  for (let i = 0; i < n; i++) { const s = Math.max(-1, Math.min(1, f32[i])); v.setInt16(44 + i * 2, s < 0 ? s * 0x8000 : s * 0x7FFF, true); }
+  return buf;
+}
+let player = null;
+async function play() {
+  const c = await getClip(cur().id); if (!c) return;
+  if (player) { player.pause(); }
+  player = new Audio(URL.createObjectURL(new Blob([c.wav], { type: 'audio/wav' }))); player.play();
+}
+$('playBtn').onclick = play;
+async function go(d) { if (recording || busy) return; S.pos = Math.max(0, S.pos + d); await saveState(); renderSentence(true); }
+$('nextBtn').onclick = () => go(1);
+$('skipBtn').onclick = () => go(1);
+$('reportBtn').onclick = () => {
+  const s = cur();
+  modal(`<h3>${esc(t('repQ'))}</h3><p class="muted" style="font-family:var(--wak);direction:ltr">${esc(s.book)}</p><div class="reasons">
+    ${['rep1', 'rep2', 'rep3', 'rep4'].map(k => `<button data-r="${k}">${esc(t(k))}</button>`).join('')}</div>
+    <div class="row end"><button class="btn ghost" id="mCancel">${esc(t('cancel'))}</button></div>`, m => {
+    m.querySelector('#mCancel').onclick = closeModal;
+    m.querySelectorAll('[data-r]').forEach(b => b.onclick = async () => { S.reports[s.id] = { reason: STR.en[b.dataset.r], book: s.book, cv: s.cv }; closeModal(); toast(t('repThanks')); await go(1); });
+  });
+};
+$('toSend').onclick = () => { if (!recording && !busy) show('send'); };
+$('moreBtn').onclick = () => show('record');
+
+function updateCount() { $('countPill').classList.toggle('hidden', !S.total); $('countPillN').textContent = S.total; }
+function updateGoal() {
+  const g = Math.max(CONFIG.sessionGoal, Math.ceil((S.sessionCount + 1) / 10) * 10);
+  $('goalBar').style.width = Math.min(100, 100 * S.sessionCount / g) + '%';
+  $('goalText').textContent = t('goal', { n: S.sessionCount, g });
+}
+function milestone() { if ([10, 25, 50, 100, 200, 300, 500].includes(S.total)) toast(t('mile', { n: S.total }), 3500); }
+
+document.addEventListener('keydown', e => {
+  if (current !== 'record' || !$('modalBg').classList.contains('hidden')) return;
+  if (['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement.tagName)) return;
+  if (e.code === 'Space') { e.preventDefault(); toggleRec(); }
+  else if (e.key === 'Enter') { e.preventDefault(); if (!$('nextBtn').disabled) go(1); }
+  else if (e.key === 'p' || e.key === 'P') play();
+  else if (e.key === 'r' || e.key === 'R') { if (!$('redoBtn').disabled) toggleRec(); }
+});
+
+/* =====================  SEND  ===================== */
+async function myClips() { return (await allClips()).filter(c => c.speaker === S.profile.code); }
+async function renderSend() {
+  const cl = await myClips();
+  $('stClips').textContent = cl.length;
+  $('stMin').textContent = (cl.reduce((a, c) => a + c.duration, 0) / 60).toFixed(1);
+  $('stCode').textContent = S.profile.code || '—';
+  $('shareBtn').disabled = $('dlBtn').disabled = !cl.length;
+  $('sendMsg').textContent = cl.length ? '' : t('nothing');
+}
+async function buildZip() {
+  const cl = await myClips(); if (!cl.length) return null;
+  const enc = new TextEncoder(), files = [], code = S.profile.code;
+  const rows = ['id\taudio_path\tsentence\tsentence_cv\tduration_sec\tspeaker\tquality'];
+  for (const c of cl) {
+    const name = `clips/${code}_${c.sid}.wav`;
+    files.push({ name, data: new Uint8Array(c.wav) });
+    rows.push([`${code}_${c.sid}`, name, c.book, c.cv, c.duration.toFixed(2), code, (c.flags || []).join(',')].join('\t'));
+  }
+  files.push({ name: 'metadata.tsv', data: enc.encode(rows.join('\n') + '\n') });
+  const rep = ['sentence_id\treason\tsentence\tsentence_cv', ...Object.entries(S.reports).map(([k, v]) => [k, v.reason, v.book, v.cv].join('\t'))];
+  files.push({ name: 'reported_sentences.tsv', data: enc.encode(rep.join('\n') + '\n') });
+  const info = { speaker_code: code, profile: { name: S.profile.name, age: S.profile.age, gender: S.profile.gender, area: S.profile.area }, consent: S.consent,
+    clips: cl.length, minutes: +(cl.reduce((a, c) => a + c.duration, 0) / 60).toFixed(2), audio: 'WAV mono 24 kHz 16-bit', app_version: CONFIG.appVersion, exported_at: new Date().toISOString(), user_agent: navigator.userAgent };
+  files.push({ name: 'speaker.json', data: enc.encode(JSON.stringify(info, null, 2)) });
+  const fname = `wakhi_voice_${code}_${cl.length}clips.zip`;
+  return new File([makeZip(files)], fname, { type: 'application/zip' });
+}
+function download(file) { const a = document.createElement('a'); a.href = URL.createObjectURL(file); a.download = file.name; document.body.appendChild(a); a.click(); a.remove(); }
+$('dlBtn').onclick = async () => { $('sendMsg').textContent = t('packing'); const f = await buildZip(); if (!f) return; download(f); $('sendMsg').textContent = t('ready', { f: f.name }); };
+$('shareBtn').onclick = async () => {
+  $('sendMsg').textContent = t('packing'); const f = await buildZip(); if (!f) return;
+  try {
+    if (navigator.canShare && navigator.canShare({ files: [f] })) { await navigator.share({ files: [f], title: 'Wakhi Voice recordings', text: 'Wakhi Voice recordings ' + S.profile.code }); $('sendMsg').textContent = t('ready', { f: f.name }); return; }
+  } catch (e) { if (e.name === 'AbortError') { $('sendMsg').textContent = ''; return; } }
+  download(f); $('sendMsg').textContent = t('shareFail');
+};
+$('clearBtn').onclick = () => modal(`<h3>${esc(t('clearQ'))}</h3><p class="muted">${esc(t('clearD'))}</p><div class="row end"><button class="btn ghost" id="mNo">${esc(t('cancel'))}</button><button class="btn dark" id="mYes">${esc(t('clearYes'))}</button></div>`, m => {
+  m.querySelector('#mNo').onclick = closeModal;
+  m.querySelector('#mYes').onclick = async () => { await clearClips(); S.total = 0; S.totalSec = 0; S.sessionCount = 0; S.reports = {}; await saveState(); closeModal(); updateCount(); renderSend(); toast(t('cleared')); };
+});
+
+/* zip writer (stored, no compression; WAV does not compress much anyway) */
+const CRC = (() => { const tb = new Uint32Array(256); for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; tb[n] = c >>> 0; } return tb; })();
+function crc32(u8) { let c = 0xFFFFFFFF; for (let i = 0; i < u8.length; i++) c = CRC[(c ^ u8[i]) & 0xFF] ^ (c >>> 8); return (c ^ 0xFFFFFFFF) >>> 0; }
+function makeZip(files) {
+  const enc = new TextEncoder(), parts = [], central = []; let offset = 0;
+  for (const f of files) {
+    const nm = enc.encode(f.name), crc = crc32(f.data), sz = f.data.length;
+    const h = new DataView(new ArrayBuffer(30));
+    h.setUint32(0, 0x04034b50, true); h.setUint16(4, 20, true); h.setUint16(6, 0x0800, true);
+    h.setUint32(14, crc, true); h.setUint32(18, sz, true); h.setUint32(22, sz, true); h.setUint16(26, nm.length, true);
+    parts.push(new Uint8Array(h.buffer), nm, f.data);
+    const c = new DataView(new ArrayBuffer(46));
+    c.setUint32(0, 0x02014b50, true); c.setUint16(4, 20, true); c.setUint16(6, 20, true); c.setUint16(8, 0x0800, true);
+    c.setUint32(16, crc, true); c.setUint32(20, sz, true); c.setUint32(24, sz, true); c.setUint16(28, nm.length, true); c.setUint32(42, offset, true);
+    central.push(new Uint8Array(c.buffer), nm);
+    offset += 30 + nm.length + sz;
+  }
+  const cd = central.reduce((a, p) => a + p.length, 0), end = new DataView(new ArrayBuffer(22));
+  end.setUint32(0, 0x06054b50, true); end.setUint16(8, files.length, true); end.setUint16(10, files.length, true); end.setUint32(12, cd, true); end.setUint32(16, offset, true);
+  return new Blob([...parts, ...central, new Uint8Array(end.buffer)], { type: 'application/zip' });
+}
+
+/* =====================  START  ===================== */
+(async () => {
+  const st = await getS('app');
+  if (st) {
+    Object.assign(S, { consent: st.consent, profile: st.profile || S.profile, pos: st.pos || 0, reports: st.reports || {}, showGuide: st.showGuide !== false, showAlt: !!st.showAlt });
+    LANG = st.lang || 'en';
+  }
+  if (S.consent) { $('agreeUse').checked = $('agreeAge').checked = true; $('agreePublic').checked = !!S.consent.public; updConsent(); }
+  $('pName').value = S.profile.name || ''; $('pArea').value = S.profile.area || ''; $('spkCode').textContent = S.profile.code || '—';
+  if (S.profile.code) {
+    const cl = await myClips(); S.total = cl.length; S.totalSec = cl.reduce((a, c) => a + c.duration, 0);
+    if (S.consent) $('continueBtn').classList.remove('hidden');
+  }
+  updateCount(); applyLang();
+  if (!SENT.length) toast('sentences.js is missing. Keep it next to index.html.', 8000);
+  // Offline mode: keep the page, sentences and fonts on the device after the first visit
+  if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+    const first = !navigator.serviceWorker.controller;
+    navigator.serviceWorker.register('sw.js').then(() => navigator.serviceWorker.ready)
+      .then(() => {
+        if (first) setTimeout(() => toast(t('offlineReady'), 4500), 1500);
+        // download the font files the app needs (Latin, Wakhi letters, Urdu) now, so text also looks right offline
+        const warm = async () => {
+          const need = ['latin', 'latin-ext', 'greek', 'cyrillic', 'arabic'], seen = new Set();
+          for (const l of document.querySelectorAll('link[href*="fonts.googleapis.com/css"]')) {
+            try {
+              const css = await (await fetch(l.href, { mode: 'cors' })).text();
+              for (const m of css.matchAll(/\/\*\s*([\w-]+)\s*\*\/\s*@font-face\s*{[^}]*?url\(([^)]+)\)/g))
+                if (need.includes(m[1]) && !seen.has(m[2])) { seen.add(m[2]); fetch(m[2], { mode: 'cors' }).catch(() => {}); }
+            } catch (e) { /* offline or blocked: the app still works with system fonts */ }
+          }
+        };
+        if (navigator.serviceWorker.controller) warm(); else navigator.serviceWorker.addEventListener('controllerchange', warm, { once: true });
+      })
+      .catch(e => console.warn('Offline mode not available:', e));
+  }
+})();
+</script>
+</body>
+</html>
